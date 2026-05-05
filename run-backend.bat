@@ -1,0 +1,6 @@
+@echo off
+cd /d "%~dp0"
+echo Cleaning previous backend process ...
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$project=[System.IO.Path]::GetFullPath('%cd%'); Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'node.exe' -and $_.CommandLine -like '*backend\\server.js*' -and $_.CommandLine -like ('*' + $project + '*') } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }"
+echo Starting backend on http://localhost:4000 ...
+npm run dev:backend

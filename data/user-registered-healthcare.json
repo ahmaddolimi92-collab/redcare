@@ -1,0 +1,22 @@
+{
+  "doctors": [
+    {
+      "id": 1776434537012,
+      "name": "ahmad dolemy",
+      "specialty": "General Medicine",
+      "image": "/images/doctor-1.jpg",
+      "hospital": "MedCare General Hospital",
+      "rating": 4.5,
+      "reviews": 0,
+      "experience": "1 year",
+      "available": true,
+      "age": null,
+      "bio": null,
+      "certifications": [],
+      "education": []
+    }
+  ],
+  "clinics": [],
+  "hospitals": [],
+  "insurancePlans": []
+}

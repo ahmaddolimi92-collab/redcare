@@ -1,0 +1,35 @@
+[
+  {
+    "id": -1,
+    "patientUserId": -3,
+    "targetType": "doctor",
+    "targetId": 3,
+    "targetName": null,
+    "appointmentAt": "2026-03-06 15:30:00",
+    "notes": "لدي مرض سكر",
+    "status": "pending",
+    "createdAt": "2026-03-04T04:40:52.130Z"
+  },
+  {
+    "id": -2,
+    "patientUserId": -7,
+    "targetType": "doctor",
+    "targetId": 1,
+    "targetName": null,
+    "appointmentAt": "2026-04-13 09:00:00",
+    "notes": null,
+    "status": "pending",
+    "createdAt": "2026-04-11T10:21:32.200Z"
+  },
+  {
+    "id": -3,
+    "patientUserId": -2,
+    "targetType": "doctor",
+    "targetId": 1776434537012,
+    "targetName": null,
+    "appointmentAt": "2026-04-20 12:30:00",
+    "notes": null,
+    "status": "confirmed",
+    "createdAt": "2026-04-17T14:03:52.608Z"
+  }
+]

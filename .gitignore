@@ -1,0 +1,24 @@
+# v0 runtime files
+__v0_runtime_loader.js
+__v0_devtools.tsx
+__v0_jsx-dev-runtime.ts
+
+# Common ignores
+node_modules/
+.next/
+.env*.local
+.DS_Store
+
+# Capacitor native build artifacts
+android/.gradle/
+android/build/
+android/app/build/
+ios/App/Pods/
+ios/App/build/
+
+# Expo wrapper local env
+expo-go-wrapper/.env
+
+# Android Play upload signing (never commit)
+android/keystore.properties
+android/medcare-upload.keystore

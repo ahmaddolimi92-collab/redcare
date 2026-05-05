@@ -1,0 +1,12 @@
+"use client";
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import Image from "next/image";
+import Link from "next/link";
+import { MapPin, Clock, Users } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/components/language-provider";
+export function ClinicCard({ clinic }) {
+    const { t } = useLanguage();
+    return (_jsxs("div", { className: "group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all hover:border-primary/30 hover:shadow-md md:flex-row", children: [_jsx("div", { className: "relative aspect-video w-full overflow-hidden md:aspect-auto md:w-72 lg:w-80", children: _jsx(Image, { src: clinic.image, alt: clinic.name, fill: true, className: "object-cover transition-transform duration-300 group-hover:scale-105", sizes: "(max-width: 768px) 100vw, 320px" }) }), _jsxs("div", { className: "flex flex-1 flex-col p-5 md:p-6", children: [_jsx(Link, { href: `/clinics/${clinic.id}`, className: "transition-colors hover:text-primary", children: _jsx("h3", { className: "font-[family-name:var(--font-heading)] text-lg font-semibold text-foreground", children: clinic.name }) }), _jsxs("div", { className: "mt-2 flex flex-col gap-1.5 text-sm text-muted-foreground", children: [_jsxs("span", { className: "flex items-center gap-1.5", children: [_jsx(MapPin, { className: "h-3.5 w-3.5 shrink-0" }), clinic.address] }), _jsxs("span", { className: "flex items-center gap-1.5", children: [_jsx(Clock, { className: "h-3.5 w-3.5 shrink-0" }), clinic.hours] }), _jsxs("span", { className: "flex items-center gap-1.5", children: [_jsx(Users, { className: "h-3.5 w-3.5 shrink-0" }), clinic.doctors, " ", t("clinics.card.doctors_staff")] })] }), _jsx("div", { className: "mt-3 flex flex-wrap gap-1.5", children: clinic.specialties.map((s) => (_jsx(Badge, { variant: "secondary", className: "text-xs", children: s }, s))) }), _jsxs("div", { className: "mt-4 flex flex-wrap items-center gap-3", children: [_jsx(Button, { asChild: true, size: "sm", variant: "outline", children: _jsx(Link, { href: `/patient?targetType=clinic&targetId=${clinic.id}`, children: t("doctors.card.book_now") }) }), _jsx(Button, { asChild: true, size: "sm", children: _jsx(Link, { href: `/clinics/${clinic.id}`, children: t("clinics.card.view_details") }) }), _jsx("a", { href: `tel:${clinic.phone}`, className: "text-sm font-medium text-primary transition-colors hover:text-primary/80", children: clinic.phone })] })] })] }));
+}

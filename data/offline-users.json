@@ -1,0 +1,68 @@
+[
+  {
+    "id": -1,
+    "fullName": "Offline User",
+    "email": "offlineuser1772592284453@medcare.com",
+    "passwordHash": "a743912ce1001bce87f96bad96442519:47fee7f39000d0b42e7d08983935540f7dfd6e0563e5dc646b2cb979bad347066f2a2c7b7df49c6ec9bac914db170c09b54787f4245a66ae425b8e97bcfce378",
+    "role": "patient",
+    "createdAt": "2026-03-04T02:44:46.113Z"
+  },
+  {
+    "id": -2,
+    "fullName": "Test Pat",
+    "email": "pat1772592870084@medcare.com",
+    "passwordHash": "0c1e728b0ed1baf35fccf855461fc2ca:38a54bfc1ce77d56eee7f273b8a50382a8a71449c66191994446a9d0f48ec39a428030afeb28e6230a09d71397c3101f80e4176564270407e028b2f06122581f",
+    "role": "patient",
+    "createdAt": "2026-03-04T02:54:30.333Z"
+  },
+  {
+    "id": -3,
+    "fullName": "احمد دليمي",
+    "email": "hasoni@gmail.com",
+    "passwordHash": "067312b055f67dad088932fcb4c89b9e:a3ce6dc0caf35ae29c86dd4746cbe88c2ddb955ff5eca8239f30e12f607be9f7f005cb1f366539fceb2fa0295b7d9a5446b8628e6b7e76a4ca5332b8bf249214",
+    "role": "patient",
+    "createdAt": "2026-03-04T03:47:03.718Z"
+  },
+  {
+    "id": -4,
+    "fullName": "jassem al ahmad",
+    "email": "jassem@gmail.com",
+    "passwordHash": "46ea1116ff2b5661d9bb9e56e56c427d:8a01b99fd10b48eb593b83d5e1136bd66ffdb7da02ad9a3f11d6355700f0242c988a529761dae75ec7d6471d5d199b6d6fbc3e5d6f6d14a8b827b6c10215042d",
+    "role": "patient",
+    "createdAt": "2026-03-04T04:49:11.816Z"
+  },
+  {
+    "id": -5,
+    "fullName": "hasoni",
+    "email": "drdoctor@gmail.com",
+    "passwordHash": "d490ddcfc4235eac7f2aa32ce6a0897f:b430e4c0141fa4bc4e9d573cc388977cdefdded79d291e596c4bcce19b4d23273ede165691f7dd62f36f6e1f1040ac40adcf979971c3870ea2fbb1ee23c15676",
+    "role": "doctor",
+    "createdAt": "2026-04-10T18:41:59.364Z"
+  },
+  {
+    "id": -6,
+    "fullName": "hasoni",
+    "email": "drdoctor@gmail.com111",
+    "passwordHash": "dcdcc0d1869e602e27894b70948fb183:2801bea14f5f7c8d443afc020bce8ec6595a490bfe4cafd968a51a3eec8190986e1c8430c8b012868f88a9e1e28c1f263aab6f6ae38847d9e676cd4409c4d188",
+    "role": "doctor",
+    "createdAt": "2026-04-10T18:43:26.388Z"
+  },
+  {
+    "id": -7,
+    "fullName": "زكريا",
+    "email": "zkryah326@gmail.com",
+    "passwordHash": "6daf3aa3bc4d9f923da7004866f3a2b7:e4edad0fca982520b4c293358c492096cd8f2181a04bf6f3a2b8ab0ba35911d9464c70672cee3d62bc072db122cd55232ac0db4d8f8b7103af7fb81e3a9292cc",
+    "role": "patient",
+    "createdAt": "2026-04-11T10:20:21.549Z"
+  },
+  {
+    "id": -8,
+    "fullName": "ahmad dolemy",
+    "email": "dr.ahmed@medcare.com",
+    "passwordHash": "8e6263566e489f8b2ec91dcefe09f6b5:9395c8f648ef66f96600e0664bd2bcf841278d426ae51876c7a99243d5c27f5ac0dd33cda760b1954f10c6df26a0fedecc0b862f3a30582ab24e9d0c4a72b3a9",
+    "role": "doctor",
+    "createdAt": "2026-04-17T14:02:17.028Z",
+    "providerEntityId": 1776434537012,
+    "providerRole": "doctor"
+  }
+]

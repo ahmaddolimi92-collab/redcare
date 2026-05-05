@@ -1,0 +1,2 @@
+-- Removed: demo doctor Dr. Ahmed Al-Khalid (dr.ahmed@medcare.com) is no longer part of the project seed.
+-- For an existing database that still has this account, run `remove-dr-ahmed-demo.sql` instead.
