@@ -21,4 +21,5 @@ expo-go-wrapper/.env
 
 # Android Play upload signing (never commit)
 android/keystore.properties
-android/medcare-upload.keystore
+android/medcare-upload.keystore.env.db-prod
+Untitled
