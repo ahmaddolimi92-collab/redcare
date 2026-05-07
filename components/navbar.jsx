@@ -12,6 +12,7 @@ const navLinks = [
     { href: "/", labelKey: "nav.home" },
     { href: "/doctors", labelKey: "nav.doctors" },
     { href: "/clinics", labelKey: "nav.clinics" },
+    { href: "/laboratories", labelKey: "nav.laboratories" },
     { href: "/hospitals", labelKey: "nav.hospitals" },
     { href: "/insurance", labelKey: "nav.insurance" },
 ];
@@ -21,6 +22,7 @@ function getProfileHrefByRole(role) {
     if (role === "patient") return "/patient";
     if (role === "clinic") return "/clinic";
     if (role === "hospital") return "/hospital";
+    if (role === "laboratory") return "/laboratory";
     if (role === "manager") return "/manager";
     return "/login";
 }

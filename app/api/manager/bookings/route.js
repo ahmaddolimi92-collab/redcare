@@ -18,6 +18,7 @@ export async function GET() {
         WHEN b.target_type = 'doctor' THEN (SELECT d.name FROM doctors d WHERE d.id = b.target_id)
         WHEN b.target_type = 'clinic' THEN (SELECT c.name FROM clinics c WHERE c.id = b.target_id)
         WHEN b.target_type = 'hospital' THEN (SELECT h.name FROM hospitals h WHERE h.id = b.target_id)
+        WHEN b.target_type = 'laboratory' THEN (SELECT l.name FROM laboratories l WHERE l.id = b.target_id)
         ELSE NULL
       END AS targetName,
       b.appointment_at AS appointmentAt,

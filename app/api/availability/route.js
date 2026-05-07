@@ -18,7 +18,7 @@ function getFallbackAvailability(targetType, targetId) {
         };
         return byDoctor[targetId] ?? byDoctor[1];
     }
-    if (targetType === "clinic") {
+    if (targetType === "clinic" || targetType === "laboratory") {
         return [
             { dayOfWeek: 1, startTime: "08:00:00", endTime: "18:00:00", isActive: true },
             { dayOfWeek: 2, startTime: "08:00:00", endTime: "18:00:00", isActive: true },
@@ -32,7 +32,7 @@ export async function GET(request) {
     const { searchParams } = new URL(request.url);
     const targetType = searchParams.get("targetType");
     const targetId = Number(searchParams.get("targetId"));
-    if (!targetType || !["doctor", "clinic", "hospital"].includes(targetType)) {
+    if (!targetType || !["doctor", "clinic", "hospital", "laboratory"].includes(targetType)) {
         return NextResponse.json({ message: "Invalid targetType." }, { status: 400 });
     }
     if (!Number.isInteger(targetId) || targetId <= 0) {

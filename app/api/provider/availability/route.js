@@ -3,7 +3,7 @@ import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 export async function GET() {
     const user = await getCurrentUser();
-    if (!user || !["doctor", "clinic", "hospital"].includes(user.role)) {
+    if (!user || !["doctor", "clinic", "hospital", "laboratory"].includes(user.role)) {
         return NextResponse.json({ message: "Unauthorized." }, { status: 401 });
     }
     const role = user.role;
@@ -30,7 +30,7 @@ export async function GET() {
 }
 export async function PUT(request) {
     const user = await getCurrentUser();
-    if (!user || !["doctor", "clinic", "hospital"].includes(user.role)) {
+    if (!user || !["doctor", "clinic", "hospital", "laboratory"].includes(user.role)) {
         return NextResponse.json({ message: "Unauthorized." }, { status: 401 });
     }
     const role = user.role;

@@ -5,7 +5,7 @@ import { resolveProviderEntity } from "@/lib/provider-entity";
 import { updateOfflineBookingStatus } from "@/lib/offline-bookings-store";
 export async function PATCH(request, context) {
     const user = await getCurrentUser();
-    if (!user || !["doctor", "clinic", "hospital"].includes(user.role)) {
+    if (!user || !["doctor", "clinic", "hospital", "laboratory"].includes(user.role)) {
         return NextResponse.json({ message: "Unauthorized." }, { status: 401 });
     }
     const scope = await resolveProviderEntity(user);

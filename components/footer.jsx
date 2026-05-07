@@ -15,6 +15,7 @@ const footerLinks = {
         { labelKey: "nav.home", href: "/" },
         { labelKey: "nav.doctors", href: "/doctors" },
         { labelKey: "nav.clinics", href: "/clinics" },
+        { labelKey: "nav.laboratories", href: "/laboratories" },
         { labelKey: "nav.hospitals", href: "/hospitals" },
         { labelKey: "nav.insurance", href: "/insurance" },
     ],

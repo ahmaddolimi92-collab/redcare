@@ -8,6 +8,7 @@ const fallbackAccounts = [
     { id: -3, fullName: "Doctor Demo", email: "doctor@medcare.com", password: "Doctor@123", role: "doctor" },
     { id: -4, fullName: "Clinic Demo", email: "clinic@medcare.com", password: "Clinic@123", role: "clinic" },
     { id: -5, fullName: "Hospital Demo", email: "hospital@medcare.com", password: "Hospital@123", role: "hospital" },
+    { id: -6, fullName: "Laboratory Demo", email: "laboratory@medcare.com", password: "Laboratory@123", role: "laboratory" },
 ];
 export async function POST(request) {
     try {

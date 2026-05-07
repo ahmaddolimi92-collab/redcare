@@ -38,6 +38,7 @@ export async function GET() {
           WHEN b.target_type = 'doctor' THEN (SELECT d.name FROM doctors d WHERE d.id = b.target_id)
           WHEN b.target_type = 'clinic' THEN (SELECT c.name FROM clinics c WHERE c.id = b.target_id)
           WHEN b.target_type = 'hospital' THEN (SELECT h.name FROM hospitals h WHERE h.id = b.target_id)
+          WHEN b.target_type = 'laboratory' THEN (SELECT l.name FROM laboratories l WHERE l.id = b.target_id)
           ELSE NULL
         END AS targetName
        FROM bookings b
@@ -60,7 +61,7 @@ export async function POST(request) {
     const targetId = Number(body.targetId);
     const appointmentAt = body.appointmentAt;
     const notes = body.notes?.trim() || null;
-    if (!targetType || !["doctor", "clinic", "hospital"].includes(targetType)) {
+    if (!targetType || !["doctor", "clinic", "hospital", "laboratory"].includes(targetType)) {
         return NextResponse.json({ message: "Invalid booking target type." }, { status: 400 });
     }
     if (!Number.isInteger(targetId) || targetId <= 0) {

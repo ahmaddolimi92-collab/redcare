@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useLanguage } from "@/components/language-provider";
-import { fallbackClinics, fallbackDoctors, fallbackHospitals } from "@/lib/fallback-data";
+import { fallbackClinics, fallbackDoctors, fallbackHospitals, fallbackLaboratories, } from "@/lib/fallback-data";
 function toYmd(date) {
     const y = date.getFullYear();
     const m = String(date.getMonth() + 1).padStart(2, "0");
@@ -54,6 +54,7 @@ function PatientPageInner() {
     const [doctors, setDoctors] = useState([]);
     const [clinics, setClinics] = useState([]);
     const [hospitals, setHospitals] = useState([]);
+    const [laboratories, setLaboratories] = useState([]);
     const [targetType, setTargetType] = useState("doctor");
     const [targetId, setTargetId] = useState("");
     const [preferredTargetId, setPreferredTargetId] = useState(null);
@@ -78,11 +79,12 @@ function PatientPageInner() {
                 return;
             }
             setUser(me.user);
-            const [bookingsResponse, doctorsResponse, clinicsResponse, hospitalsResponse] = await Promise.all([
+            const [bookingsResponse, doctorsResponse, clinicsResponse, hospitalsResponse, laboratoriesResponse,] = await Promise.all([
                 fetch("/api/bookings"),
                 fetch("/api/doctors"),
                 fetch("/api/clinics"),
                 fetch("/api/hospitals"),
+                fetch("/api/laboratories"),
             ]);
             if (bookingsResponse.ok)
                 setBookings(await bookingsResponse.json());
@@ -107,11 +109,28 @@ function PatientPageInner() {
             else {
                 setHospitals(fallbackHospitals.map((item) => ({ id: item.id, name: item.name })));
             }
+            if (laboratoriesResponse.ok) {
+                const laboratoriesData = (await laboratoriesResponse.json());
+                setLaboratories(laboratoriesData.map((item) => ({
+                    id: item.id,
+                    name: (language === "ar" ? (item.nameAr || item.nameEn) : (item.nameEn || item.name)) || item.name,
+                })));
+            }
+            else {
+                setLaboratories(fallbackLaboratories.map((item) => ({
+                    id: item.id,
+                    name: (language === "ar" ? (item.nameAr || item.nameEn) : (item.nameEn || item.name)) || item.name,
+                })));
+            }
         }
         catch {
             setDoctors(fallbackDoctors.map((item) => ({ id: item.id, name: item.name })));
             setClinics(fallbackClinics.map((item) => ({ id: item.id, name: item.name })));
             setHospitals(fallbackHospitals.map((item) => ({ id: item.id, name: item.name })));
+            setLaboratories(fallbackLaboratories.map((item) => ({
+                id: item.id,
+                name: (language === "ar" ? (item.nameAr || item.nameEn) : (item.nameEn || item.name)) || item.name,
+            })));
             setError("Failed to load patient data.");
         }
         finally {
@@ -126,8 +145,10 @@ function PatientPageInner() {
             return doctors;
         if (targetType === "clinic")
             return clinics;
+        if (targetType === "laboratory")
+            return laboratories;
         return hospitals;
-    }, [targetType, doctors, clinics, hospitals]);
+    }, [targetType, doctors, clinics, hospitals, laboratories]);
     useEffect(() => {
         if (currentOptions.length === 0) {
             setTargetId("");
@@ -146,7 +167,7 @@ function PatientPageInner() {
     useEffect(() => {
         const queryType = searchParams.get("targetType");
         const queryTargetId = searchParams.get("targetId");
-        if (queryType && ["doctor", "clinic", "hospital"].includes(queryType)) {
+        if (queryType && ["doctor", "clinic", "hospital", "laboratory"].includes(queryType)) {
             setTargetType(queryType);
         }
         if (queryTargetId && /^\d+$/.test(queryTargetId)) {
@@ -241,7 +262,7 @@ function PatientPageInner() {
     if (!user) {
         return (_jsxs("div", { className: "mx-auto max-w-7xl px-4 py-10", children: [_jsx("p", { className: "text-muted-foreground", children: t("dashboard.patient.login_required") }), _jsx(Button, { asChild: true, className: "mt-4", children: _jsx(Link, { href: "/login", children: t("common.go_login") }) })] }));
     }
-    return (_jsx("div", { className: "bg-background py-10", children: _jsxs("div", { className: "mx-auto flex max-w-7xl flex-col gap-8 px-4 lg:px-8", children: [_jsxs("div", { className: "flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-5", children: [_jsxs("div", { children: [_jsx("h1", { className: "font-[family-name:var(--font-heading)] text-2xl font-bold text-foreground", children: t("dashboard.patient.title") }), _jsx("p", { className: "text-sm text-muted-foreground", children: t("dashboard.patient.welcome").replace("{name}", user.fullName) })] }), _jsx(Button, { variant: "outline", onClick: logout, children: t("common.logout") })] }), _jsxs("div", { className: "rounded-xl border border-border bg-card p-5", children: [_jsx("h2", { className: "text-lg font-semibold text-foreground", children: t("dashboard.patient.create_booking") }), _jsxs("form", { onSubmit: submitBooking, className: "mt-4 grid gap-3 md:grid-cols-2", children: [_jsxs("select", { value: targetType, onChange: (event) => setTargetType(event.target.value), className: "h-10 rounded-md border border-input bg-background px-3 text-sm", children: [_jsx("option", { value: "doctor", children: t("dashboard.patient.target.doctor") }), _jsx("option", { value: "clinic", children: t("dashboard.patient.target.clinic") }), _jsx("option", { value: "hospital", children: t("dashboard.patient.target.hospital") })] }), _jsx("select", { value: targetId, onChange: (event) => setTargetId(event.target.value), className: "h-10 rounded-md border border-input bg-background px-3 text-sm", disabled: currentOptions.length === 0, required: true, children: currentOptions.length === 0 ? (_jsx("option", { value: "", children: language === "ar" ? "لا توجد جهات متاحة" : "No available targets" })) : (currentOptions.map((item) => (_jsx("option", { value: item.id, children: item.name }, item.id)))) }), _jsx("select", { value: appointmentAt, onChange: (event) => setAppointmentAt(event.target.value), className: "h-10 rounded-md border border-input bg-background px-3 text-sm", required: true, children: availableSlotOptions.length === 0 ? (_jsx("option", { value: "", children: t("dashboard.patient.no_slots") })) : (availableSlotOptions.map((slot) => (_jsx("option", { value: slot.value, children: slot.label }, slot.value)))) }), _jsx(Input, { placeholder: t("dashboard.patient.notes_optional"), value: notes, onChange: (event) => setNotes(event.target.value) }), _jsxs("div", { className: "md:col-span-2", children: [error ? _jsx("p", { className: "mb-2 text-sm text-destructive", children: error }) : null, _jsx(Button, { type: "submit", disabled: saving || availableSlotOptions.length === 0, children: saving ? t("dashboard.patient.saving") : t("dashboard.patient.create") })] })] })] }), _jsxs("div", { className: "rounded-xl border border-border bg-card p-5", children: [_jsx("h2", { className: "text-lg font-semibold text-foreground", children: t("dashboard.patient.my_bookings") }), bookings.length === 0 ? (_jsx("p", { className: "mt-3 text-sm text-muted-foreground", children: t("dashboard.patient.no_bookings") })) : (_jsx("div", { className: "mt-4 overflow-x-auto", children: _jsxs("table", { className: "w-full min-w-[700px] text-sm", children: [_jsx("thead", { children: _jsxs("tr", { className: "border-b border-border text-left text-muted-foreground", children: [_jsx("th", { className: "pb-2", children: t("dashboard.patient.type") }), _jsx("th", { className: "pb-2", children: t("dashboard.patient.target") }), _jsx("th", { className: "pb-2", children: t("dashboard.patient.appointment") }), _jsx("th", { className: "pb-2", children: t("dashboard.patient.status") }), _jsx("th", { className: "pb-2", children: t("dashboard.patient.notes") })] }) }), _jsx("tbody", { children: bookings.map((booking) => (_jsxs("tr", { className: "border-b border-border/50 text-foreground", children: [_jsx("td", { className: "py-2 capitalize", children: t(`dashboard.patient.target.${booking.targetType}`) }), _jsx("td", { className: "py-2", children: booking.targetName ?? `#${booking.targetId}` }), _jsx("td", { className: "py-2", children: new Date(booking.appointmentAt).toLocaleString(language === "ar" ? "ar" : "en-US") }), _jsx("td", { className: "py-2 capitalize", children: t(`status.${booking.status}`) }), _jsx("td", { className: "py-2", children: booking.notes ?? "-" })] }, booking.id))) })] }) }))] })] }) }));
+    return (_jsx("div", { className: "bg-background py-10", children: _jsxs("div", { className: "mx-auto flex max-w-7xl flex-col gap-8 px-4 lg:px-8", children: [_jsxs("div", { className: "flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-5", children: [_jsxs("div", { children: [_jsx("h1", { className: "font-[family-name:var(--font-heading)] text-2xl font-bold text-foreground", children: t("dashboard.patient.title") }), _jsx("p", { className: "text-sm text-muted-foreground", children: t("dashboard.patient.welcome").replace("{name}", user.fullName) })] }), _jsx(Button, { variant: "outline", onClick: logout, children: t("common.logout") })] }), _jsxs("div", { className: "rounded-xl border border-border bg-card p-5", children: [_jsx("h2", { className: "text-lg font-semibold text-foreground", children: t("dashboard.patient.create_booking") }), _jsxs("form", { onSubmit: submitBooking, className: "mt-4 grid gap-3 md:grid-cols-2", children: [_jsxs("select", { value: targetType, onChange: (event) => setTargetType(event.target.value), className: "h-10 rounded-md border border-input bg-background px-3 text-sm", children: [_jsx("option", { value: "doctor", children: t("dashboard.patient.target.doctor") }), _jsx("option", { value: "clinic", children: t("dashboard.patient.target.clinic") }), _jsx("option", { value: "hospital", children: t("dashboard.patient.target.hospital") }), _jsx("option", { value: "laboratory", children: t("dashboard.patient.target.laboratory") })] }), _jsx("select", { value: targetId, onChange: (event) => setTargetId(event.target.value), className: "h-10 rounded-md border border-input bg-background px-3 text-sm", disabled: currentOptions.length === 0, required: true, children: currentOptions.length === 0 ? (_jsx("option", { value: "", children: language === "ar" ? "لا توجد جهات متاحة" : "No available targets" })) : (currentOptions.map((item) => (_jsx("option", { value: item.id, children: item.name }, item.id)))) }), _jsx("select", { value: appointmentAt, onChange: (event) => setAppointmentAt(event.target.value), className: "h-10 rounded-md border border-input bg-background px-3 text-sm", required: true, children: availableSlotOptions.length === 0 ? (_jsx("option", { value: "", children: t("dashboard.patient.no_slots") })) : (availableSlotOptions.map((slot) => (_jsx("option", { value: slot.value, children: slot.label }, slot.value)))) }), _jsx(Input, { placeholder: t("dashboard.patient.notes_optional"), value: notes, onChange: (event) => setNotes(event.target.value) }), _jsxs("div", { className: "md:col-span-2", children: [error ? _jsx("p", { className: "mb-2 text-sm text-destructive", children: error }) : null, _jsx(Button, { type: "submit", disabled: saving || availableSlotOptions.length === 0, children: saving ? t("dashboard.patient.saving") : t("dashboard.patient.create") })] })] })] }), _jsxs("div", { className: "rounded-xl border border-border bg-card p-5", children: [_jsx("h2", { className: "text-lg font-semibold text-foreground", children: t("dashboard.patient.my_bookings") }), bookings.length === 0 ? (_jsx("p", { className: "mt-3 text-sm text-muted-foreground", children: t("dashboard.patient.no_bookings") })) : (_jsx("div", { className: "mt-4 overflow-x-auto", children: _jsxs("table", { className: "w-full min-w-[700px] text-sm", children: [_jsx("thead", { children: _jsxs("tr", { className: "border-b border-border text-left text-muted-foreground", children: [_jsx("th", { className: "pb-2", children: t("dashboard.patient.type") }), _jsx("th", { className: "pb-2", children: t("dashboard.patient.target") }), _jsx("th", { className: "pb-2", children: t("dashboard.patient.appointment") }), _jsx("th", { className: "pb-2", children: t("dashboard.patient.status") }), _jsx("th", { className: "pb-2", children: t("dashboard.patient.notes") })] }) }), _jsx("tbody", { children: bookings.map((booking) => (_jsxs("tr", { className: "border-b border-border/50 text-foreground", children: [_jsx("td", { className: "py-2 capitalize", children: t(`dashboard.patient.target.${booking.targetType}`) }), _jsx("td", { className: "py-2", children: booking.targetName ?? `#${booking.targetId}` }), _jsx("td", { className: "py-2", children: new Date(booking.appointmentAt).toLocaleString(language === "ar" ? "ar" : "en-US") }), _jsx("td", { className: "py-2 capitalize", children: t(`status.${booking.status}`) }), _jsx("td", { className: "py-2", children: booking.notes ?? "-" })] }, booking.id))) })] }) }))] })] }) }));
 }
 
 export default function PatientPage() {

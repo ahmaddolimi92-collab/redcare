@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { createSessionToken, getSessionCookieName, hashPassword } from "@/lib/auth";
 import { addOfflineUser, removeOfflineUserByEmail, } from "@/lib/offline-auth-store";
-import { appendRegisteredClinic, appendRegisteredDoctor, appendRegisteredHospital, appendRegisteredInsurancePlan, } from "@/lib/user-registered-healthcare-store";
+import { appendRegisteredClinic, appendRegisteredDoctor, appendRegisteredHospital, appendRegisteredInsurancePlan, appendRegisteredLaboratory, } from "@/lib/user-registered-healthcare-store";
+import { normalizeServicesArray } from "@/lib/laboratory-services";
 function isEmailDuplicateError(dbError) {
     if (dbError?.code !== "ER_DUP_ENTRY")
         return false;
@@ -67,7 +68,7 @@ export async function POST(request) {
         const email = body.email?.trim().toLowerCase();
         const password = body.password ?? "";
         const passwordHash = hashPassword(password);
-        const allowedRoles = ["patient", "doctor", "clinic", "hospital"];
+        const allowedRoles = ["patient", "doctor", "clinic", "hospital", "laboratory"];
         const role = allowedRoles.includes(body.role) ? body.role : "patient";
         let entityId = Number(body.entityId);
         if (!fullName || !email || password.length < 6) {
@@ -130,6 +131,42 @@ export async function POST(request) {
                             phone,
                         ]);
                         entityId = clinicResult.insertId;
+                    }
+                    else if (role === "laboratory") {
+                        const category = profile.labCategory === "imaging" ? "imaging" : "analysis";
+                        const nameEn = profile.organizationName?.trim() || `${fullName} Laboratory`;
+                        const nameAr = profile.nameAr?.trim() || nameEn;
+                        const address = profile.address?.trim() || "Address not provided";
+                        const phone = profile.phone?.trim() || "(000) 000-0000";
+                        const hours = profile.hours?.trim() || "Mon-Fri: 9:00 AM - 5:00 PM";
+                        const staff = Number.isInteger(profile.staffCount) && Number(profile.staffCount) > 0
+                            ? Number(profile.staffCount)
+                            : 5;
+                        const tokens = (profile.labServices ?? profile.services ?? "")
+                            .split(",")
+                            .map((item) => item.trim())
+                            .filter(Boolean);
+                        let services = normalizeServicesArray(tokens);
+                        if (services.length === 0) {
+                            services = category === "imaging"
+                                ? ["mri", "ultrasound"]
+                                : ["clinical_chemistry", "hematology"];
+                        }
+                        const labImage = profile.image?.trim() || "/images/laboratories/lab-amal-complex.png";
+                        const [labResult] = await db.query(`INSERT INTO laboratories (category, name, name_en, name_ar, image, address, services, hours, staff, phone)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, [
+                            category,
+                            nameEn,
+                            nameEn,
+                            nameAr,
+                            labImage,
+                            address,
+                            JSON.stringify(services),
+                            hours,
+                            staff,
+                            phone,
+                        ]);
+                        entityId = labResult.insertId;
                     }
                     else {
                         const hospitalName = profile.organizationName?.trim() || `${fullName} Hospital`;
@@ -226,6 +263,41 @@ export async function POST(request) {
                     specialties: specialties.length > 0 ? specialties : ["General Medicine"],
                     hours,
                     doctors: doctorsCount,
+                    phone,
+                });
+            }
+            else if (role === "laboratory") {
+                providerEntityId = Date.now();
+                const category = profile.labCategory === "imaging" ? "imaging" : "analysis";
+                const nameEn = profile.organizationName?.trim() || `${fullName} Laboratory`;
+                const nameAr = profile.nameAr?.trim() || nameEn;
+                const address = profile.address?.trim() || "Address not provided";
+                const phone = profile.phone?.trim() || "(000) 000-0000";
+                const hours = profile.hours?.trim() || "Mon-Fri: 9:00 AM - 5:00 PM";
+                const staff = Number.isInteger(profile.staffCount) && Number(profile.staffCount) > 0
+                    ? Number(profile.staffCount)
+                    : 5;
+                const tokens = (profile.labServices ?? profile.services ?? "")
+                    .split(",")
+                    .map((item) => item.trim())
+                    .filter(Boolean);
+                let services = normalizeServicesArray(tokens);
+                if (services.length === 0) {
+                    services = category === "imaging"
+                        ? ["mri", "ultrasound"]
+                        : ["clinical_chemistry", "hematology"];
+                }
+                const labImage = profile.image?.trim() || "/images/laboratories/lab-amal-complex.png";
+                await appendRegisteredLaboratory({
+                    id: providerEntityId,
+                    category,
+                    nameEn,
+                    nameAr,
+                    image: labImage,
+                    address,
+                    services,
+                    hours,
+                    staff,
                     phone,
                 });
             }

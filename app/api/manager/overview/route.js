@@ -14,7 +14,7 @@ export async function GET() {
         const [counts] = await db.query(`SELECT
       (SELECT COUNT(*) FROM users) AS totalUsers,
       (SELECT COUNT(*) FROM users WHERE role = 'patient') AS totalPatients,
-      (SELECT COUNT(*) FROM users WHERE role IN ('doctor', 'clinic', 'hospital')) AS totalProviders,
+      (SELECT COUNT(*) FROM users WHERE role IN ('doctor', 'clinic', 'hospital', 'laboratory')) AS totalProviders,
       (SELECT COUNT(*) FROM bookings) AS totalBookings`);
         return NextResponse.json({
             stats: counts[0] ?? { totalUsers: 0, totalPatients: 0, totalProviders: 0, totalBookings: 0 },
@@ -26,7 +26,7 @@ export async function GET() {
         const stats = {
             totalUsers: users.length,
             totalPatients: users.filter((item) => item.role === "patient").length,
-            totalProviders: users.filter((item) => ["doctor", "clinic", "hospital"].includes(item.role)).length,
+            totalProviders: users.filter((item) => ["doctor", "clinic", "hospital", "laboratory"].includes(item.role)).length,
             totalBookings: 0,
         };
         return NextResponse.json({ stats, users, source: "offline" });
