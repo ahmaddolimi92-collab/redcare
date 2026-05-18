@@ -19,6 +19,9 @@ ios/App/build/
 # Expo wrapper local env
 expo-go-wrapper/.env
 
+# Patient lab report uploads (local storage)
+uploads/
+
 # Android Play upload signing (never commit)
 android/keystore.properties
 android/medcare-upload.keystore.env.db-prod

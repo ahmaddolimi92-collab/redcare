@@ -2,6 +2,33 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { addOfflineBooking, hasOfflineBookingConflict, listOfflineBookingsForPatient, } from "@/lib/offline-bookings-store";
+import { notifyBookingConfirmed } from "@/lib/scheduling-notifications";
+import { normalizeAiLanguage } from "@/lib/ai-language";
+async function resolveTargetName(targetType, targetId) {
+    try {
+        if (targetType === "doctor") {
+            const [rows] = await db.query("SELECT name FROM doctors WHERE id = ? LIMIT 1", [targetId]);
+            return rows[0]?.name ?? "Doctor";
+        }
+        if (targetType === "clinic") {
+            const [rows] = await db.query("SELECT name FROM clinics WHERE id = ? LIMIT 1", [targetId]);
+            return rows[0]?.name ?? "Clinic";
+        }
+        if (targetType === "hospital") {
+            const [rows] = await db.query("SELECT name FROM hospitals WHERE id = ? LIMIT 1", [targetId]);
+            return rows[0]?.name ?? "Hospital";
+        }
+        if (targetType === "laboratory") {
+            const [rows] = await db.query("SELECT name FROM laboratories WHERE id = ? LIMIT 1", [targetId]);
+            return rows[0]?.name ?? "Laboratory";
+        }
+    }
+    catch {
+        // ignore
+    }
+    return "Provider";
+}
+
 function parseAppointmentInput(value) {
     const normalized = value.trim();
     const match = normalized.match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})(?::(\d{2}))?$/);
@@ -114,6 +141,13 @@ export async function POST(request) {
         }
         await db.query(`INSERT INTO bookings (patient_id, target_type, target_id, appointment_at, notes, status)
        VALUES (?, ?, ?, ?, ?, 'pending')`, [patient.id, targetType, targetId, appointmentAtDb, notes]);
+        const targetName = await resolveTargetName(targetType, targetId);
+        await notifyBookingConfirmed(
+            user.id,
+            appointmentAtDb,
+            targetName,
+            normalizeAiLanguage(body.language),
+        );
         return NextResponse.json({ success: true }, { status: 201 });
     }
     catch {

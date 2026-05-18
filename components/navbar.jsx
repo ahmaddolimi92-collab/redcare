@@ -7,6 +7,7 @@ import { Languages, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/language-provider";
 import { cn } from "@/lib/utils";
+import { AI_SYSTEM_HREF, isAiSystemPath } from "@/lib/ai-registry";
 
 const navLinks = [
     { href: "/", labelKey: "nav.home" },
@@ -102,6 +103,17 @@ export function Navbar() {
                             {t(link.labelKey)}
                         </Link>
                     ))}
+                    <Link
+                        href={AI_SYSTEM_HREF}
+                        className={cn(
+                            "rounded-md px-3.5 py-2 text-sm font-medium transition-colors",
+                            isAiSystemPath(pathname)
+                                ? "bg-primary/10 text-primary"
+                                : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+                        )}
+                    >
+                        {t("nav.ai_center")}
+                    </Link>
                 </nav>
 
                 <div className="hidden items-center gap-3 md:flex">
@@ -153,6 +165,18 @@ export function Navbar() {
                                 {t(link.labelKey)}
                             </Link>
                         ))}
+                        <Link
+                            href={AI_SYSTEM_HREF}
+                            onClick={() => setMobileOpen(false)}
+                            className={cn(
+                                "rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
+                                isAiSystemPath(pathname)
+                                    ? "bg-primary/10 text-primary"
+                                    : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+                            )}
+                        >
+                            {t("nav.ai_center")}
+                        </Link>
                     </div>
 
                     <div className="mt-3 flex flex-col gap-2 border-t border-border pt-3">
